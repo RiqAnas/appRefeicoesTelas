@@ -6,7 +6,7 @@ class Categorypage extends StatelessWidget {
   appbar(BuildContext context) {
     return AppBar(
       centerTitle: true,
-      title: Text("Cozinhar é preciso"),
+      title: Text("Cozinhar é preciso", style: TextStyle(fontSize: 15)),
       backgroundColor: Theme.of(context).primaryColor,
     );
   }
@@ -18,6 +18,7 @@ class Categorypage extends StatelessWidget {
     return Scaffold(
       appBar: appbar(context),
       body: GridView(
+        padding: const EdgeInsets.all(10),
         gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
           //extensão de cada elemento
           maxCrossAxisExtent: 200,
