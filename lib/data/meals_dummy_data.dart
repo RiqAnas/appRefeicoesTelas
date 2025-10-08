@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import '../models/category.dart';
 import '../models/meal.dart';
+import '../utils/cost.dart';
+import '../utils/complexity.dart';
 
 const dummyCategories = [
   Category(id: 'c1', title: 'Italiano', color: Colors.purple),
@@ -15,7 +17,7 @@ const dummyCategories = [
   Category(id: 'c10', title: 'Verão', color: Colors.teal),
 ];
 
-const dummyMeals = [
+const DUMMY_MEALS = const [
   Meal(
     id: 'm1',
     categories: ['c1', 'c2'],
