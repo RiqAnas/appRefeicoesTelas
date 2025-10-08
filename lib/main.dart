@@ -1,6 +1,8 @@
 import 'package:apprefeicoestelas/pages/categoryPage.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'pages/mealsPage.dart';
+import 'utils/appRoutes.dart';
 
 void main() {
   runApp(MyApp());
@@ -16,7 +18,12 @@ class MyApp extends StatelessWidget {
         primaryColor: Colors.tealAccent,
         textTheme: GoogleFonts.alexandriaTextTheme(),
       ),
-      home: Categorypage(),
+      initialRoute: '/',
+      //um map
+      routes: {
+        Approutes.MEALS: (ctx) => Mealspage(),
+        Approutes.HOME: (ctx) => Categorypage(),
+      },
     );
   }
 }

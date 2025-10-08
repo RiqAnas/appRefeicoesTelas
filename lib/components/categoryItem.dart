@@ -1,4 +1,5 @@
 import 'package:apprefeicoestelas/models/category.dart';
+import 'package:apprefeicoestelas/utils/appRoutes.dart';
 import 'package:flutter/material.dart';
 
 class Categoryitem extends StatelessWidget {
@@ -6,15 +7,26 @@ class Categoryitem extends StatelessWidget {
 
   const Categoryitem({this.category});
 
+  void _selected(BuildContext context) {
+    /* Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) {
+          return Mealspage();
+        },
+      ),
+    );*/
+
+    //vai para a página e envia o argument
+    Navigator.of(context).pushNamed(Approutes.MEALS, arguments: category);
+  }
+
   @override
   Widget build(BuildContext context) {
     // TODO: implement build
-    return Card(
-      elevation: 1,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadiusGeometry.circular(15),
-      ),
-      shadowColor: category!.color!,
+    return InkWell(
+      onTap: () => _selected(context),
+      borderRadius: BorderRadius.circular(15),
+      splashColor: const Color.fromARGB(45, 0, 0, 0),
       child: Container(
         padding: const EdgeInsets.all(15),
         child: Text(category!.title.toString()),

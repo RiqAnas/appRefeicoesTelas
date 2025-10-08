@@ -3,20 +3,17 @@ import 'package:apprefeicoestelas/components/categoryItem.dart';
 import 'package:apprefeicoestelas/data/dummy_data.dart';
 
 class Categorypage extends StatelessWidget {
-  appbar(BuildContext context) {
-    return AppBar(
+  @override
+  Widget build(BuildContext context) {
+    final appbar = AppBar(
       centerTitle: true,
       title: Text("Cozinhar é preciso", style: TextStyle(fontSize: 15)),
       backgroundColor: Theme.of(context).primaryColor,
     );
-  }
 
-  @override
-  Widget build(BuildContext context) {
-    // TODO: implement build
     //sliver = área com scroll
     return Scaffold(
-      appBar: appbar(context),
+      appBar: appbar,
       body: GridView(
         padding: const EdgeInsets.all(10),
         gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
