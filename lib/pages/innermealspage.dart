@@ -40,6 +40,7 @@ class Innermealspage extends StatelessWidget {
     final meal = ModalRoute.of(context)!.settings.arguments as Meal;
     // TODO: implement build
     return Scaffold(
+      backgroundColor: Theme.of(context).canvasColor,
       appBar: AppBar(
         title: Text(meal.title.toString(), style: TextStyle(fontSize: 15)),
         backgroundColor: Theme.of(context).primaryColor,

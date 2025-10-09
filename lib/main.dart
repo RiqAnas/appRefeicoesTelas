@@ -1,4 +1,5 @@
 import 'package:apprefeicoestelas/pages/innermealspage.dart';
+import 'package:apprefeicoestelas/pages/settingsPage.dart';
 import 'package:apprefeicoestelas/pages/tabspage.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -16,7 +17,11 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: "COZINHE",
       theme: ThemeData(
-        primaryColor: Colors.tealAccent,
+        secondaryHeaderColor: Colors.red,
+        highlightColor: const Color.fromARGB(255, 255, 197, 193),
+        disabledColor: const Color.fromARGB(255, 146, 47, 47),
+        canvasColor: const Color.fromARGB(255, 255, 248, 220),
+        primaryColor: Colors.redAccent,
         textTheme: GoogleFonts.alexandriaTextTheme(),
       ),
       initialRoute: '/',
@@ -25,6 +30,7 @@ class MyApp extends StatelessWidget {
         Approutes.MEALS: (ctx) => Mealspage(),
         Approutes.HOME: (ctx) => Tabspage(),
         Approutes.INNERMEAL: (ctx) => Innermealspage(),
+        Approutes.SETTINGS: (ctx) => Settingspage(),
       },
       onUnknownRoute: (settings) {
         return MaterialPageRoute(builder: (_) => Tabspage());

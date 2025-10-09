@@ -24,6 +24,7 @@ class Mealspage extends StatelessWidget {
 
     return Scaffold(
       appBar: appbar,
+      backgroundColor: Theme.of(context).canvasColor,
       body: Center(
         child: ListView.builder(
           itemCount: categoryMeals.length,
