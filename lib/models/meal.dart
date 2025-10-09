@@ -32,4 +32,26 @@ class Meal {
     @required this.isVegetarian,
     @required this.isLactoseFree,
   });
+
+  String get complexityTxt {
+    switch (complexity) {
+      case Complexity.simple:
+        return "Simples";
+      case Complexity.medium:
+        return "Médio";
+      case Complexity.difficult:
+        return "Dificil";
+    }
+  }
+
+  String get costTxt {
+    switch (cost) {
+      case Cost.cheap:
+        return "Barato";
+      case Cost.fair:
+        return "Justo";
+      case Cost.expensive:
+        return "Caro";
+    }
+  }
 }

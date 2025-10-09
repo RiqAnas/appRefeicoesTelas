@@ -1,3 +1,4 @@
+import 'package:apprefeicoestelas/components/mealItem.dart';
 import 'package:apprefeicoestelas/models/category.dart';
 import 'package:flutter/material.dart';
 import 'package:apprefeicoestelas/data/meals_dummy_data.dart';
@@ -27,7 +28,7 @@ class Mealspage extends StatelessWidget {
         child: ListView.builder(
           itemCount: categoryMeals.length,
           itemBuilder: (context, index) {
-            return Text(categoryMeals[index].title.toString());
+            return Mealitem(meal: categoryMeals[index]);
           },
         ),
       ),
