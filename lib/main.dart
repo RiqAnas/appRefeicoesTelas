@@ -1,5 +1,5 @@
-import 'package:apprefeicoestelas/pages/categoryPage.dart';
 import 'package:apprefeicoestelas/pages/innermealspage.dart';
+import 'package:apprefeicoestelas/pages/tabspage.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'pages/mealsPage.dart';
@@ -23,11 +23,11 @@ class MyApp extends StatelessWidget {
       //um map
       routes: {
         Approutes.MEALS: (ctx) => Mealspage(),
-        Approutes.HOME: (ctx) => Categorypage(),
+        Approutes.HOME: (ctx) => Tabspage(),
         Approutes.INNERMEAL: (ctx) => Innermealspage(),
       },
       onUnknownRoute: (settings) {
-        return MaterialPageRoute(builder: (_) => Categorypage());
+        return MaterialPageRoute(builder: (_) => Tabspage());
       },
     );
   }
