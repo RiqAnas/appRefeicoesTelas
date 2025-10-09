@@ -10,7 +10,16 @@ class Mealitem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     _selectMeal() {
-      Navigator.of(context).pushNamed(Approutes.INNERMEAL, arguments: meal);
+      //o then faz depois que a tela sair (é um future)
+      Navigator.of(
+        context,
+      ).pushNamed(Approutes.INNERMEAL, arguments: meal).then((result) {
+        if (result == null) {
+          print("Sem result");
+        } else {
+          print(result);
+        }
+      });
     }
 
     return InkWell(

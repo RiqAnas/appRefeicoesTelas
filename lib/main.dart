@@ -1,3 +1,6 @@
+import 'package:apprefeicoestelas/data/meals_dummy_data.dart';
+import 'package:apprefeicoestelas/models/meal.dart';
+import 'package:apprefeicoestelas/models/settings.dart';
 import 'package:apprefeicoestelas/pages/innermealspage.dart';
 import 'package:apprefeicoestelas/pages/settingsPage.dart';
 import 'package:apprefeicoestelas/pages/tabspage.dart';
@@ -10,7 +13,30 @@ void main() {
   runApp(MyApp());
 }
 
-class MyApp extends StatelessWidget {
+class MyApp extends StatefulWidget {
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  Settings _settings = Settings();
+  List<Meal> _availableMeal = DUMMY_MEALS;
+  void _filterMeals(Settings settings) {
+    setState(() {
+      this._settings = settings;
+      _availableMeal = DUMMY_MEALS.where((meal) {
+        final filterGluten = settings.isGlutenFree && !meal.isGlutenFree!;
+        final filterLactose = settings.isLactoseFree && !meal.isLactoseFree!;
+        final filterVegetarian = settings.isVegetarian && !meal.isVegetarian!;
+        final filterVegan = settings.isVegan && !meal.isVegan!;
+        return !filterGluten &&
+            !filterLactose &&
+            !filterVegetarian &&
+            !filterVegan;
+      }).toList();
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     // TODO: implement build
@@ -27,10 +53,10 @@ class MyApp extends StatelessWidget {
       initialRoute: '/',
       //um map
       routes: {
-        Approutes.MEALS: (ctx) => Mealspage(),
+        Approutes.MEALS: (ctx) => Mealspage(_availableMeal),
         Approutes.HOME: (ctx) => Tabspage(),
         Approutes.INNERMEAL: (ctx) => Innermealspage(),
-        Approutes.SETTINGS: (ctx) => Settingspage(),
+        Approutes.SETTINGS: (ctx) => Settingspage(_filterMeals, _settings),
       },
       onUnknownRoute: (settings) {
         return MaterialPageRoute(builder: (_) => Tabspage());
