@@ -6,8 +6,11 @@ class Maindrawer extends StatelessWidget {
   Widget build(BuildContext context) {
     Widget _createItem(IconData icon, String label, Function() fn) {
       return ListTile(
-        leading: Icon(icon, size: 26),
-        title: Text(label, style: TextTheme.of(context).titleMedium),
+        leading: Icon(icon, size: 26, color: Theme.of(context).hintColor),
+        title: Text(
+          label,
+          style: TextStyle(color: Theme.of(context).hintColor),
+        ),
         onTap: fn,
       );
     }

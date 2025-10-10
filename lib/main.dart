@@ -50,19 +50,44 @@ class _MyAppState extends State<MyApp> {
     return _favoritesMeals.contains(meal) ? true : false;
   }
 
+  ThemeData _darkTheme() {
+    return ThemeData(
+      secondaryHeaderColor: Colors.blue,
+      highlightColor: const Color.fromARGB(197, 255, 255, 193),
+      disabledColor: const Color.fromARGB(45, 24, 16, 92),
+      canvasColor: const Color.fromARGB(248, 33, 31, 36),
+      primaryColor: Colors.blueAccent,
+      hintColor: Colors.white,
+      hoverColor: Color.fromARGB(255, 180, 180, 180),
+      cardColor: Colors.black,
+      textTheme: GoogleFonts.alexandriaTextTheme(),
+      dividerColor: const Color.fromARGB(255, 181, 255, 248),
+      focusColor: Colors.teal,
+    );
+  }
+
+  ThemeData _lightTheme() {
+    return ThemeData(
+      secondaryHeaderColor: Colors.red,
+      highlightColor: const Color.fromARGB(255, 255, 197, 193),
+      disabledColor: const Color.fromARGB(255, 146, 47, 47),
+      canvasColor: const Color.fromARGB(255, 255, 248, 220),
+      primaryColor: Colors.redAccent,
+      hintColor: Colors.black,
+      hoverColor: Color.fromARGB(255, 85, 85, 85),
+      cardColor: Colors.white,
+      textTheme: GoogleFonts.alexandriaTextTheme(),
+      dividerColor: Color.fromARGB(255, 255, 247, 175),
+      focusColor: Colors.yellow,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     // TODO: implement build
     return MaterialApp(
       title: "COZINHE",
-      theme: ThemeData(
-        secondaryHeaderColor: Colors.red,
-        highlightColor: const Color.fromARGB(255, 255, 197, 193),
-        disabledColor: const Color.fromARGB(255, 146, 47, 47),
-        canvasColor: const Color.fromARGB(255, 255, 248, 220),
-        primaryColor: Colors.redAccent,
-        textTheme: GoogleFonts.alexandriaTextTheme(),
-      ),
+      theme: this._settings.isdarkMode ? _darkTheme() : _lightTheme(),
       initialRoute: '/',
       //um map
       routes: {

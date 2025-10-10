@@ -10,7 +10,12 @@ class Favoritemealspage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (favorites.isEmpty) {
-      return Center(child: Text("Favoritos"));
+      return Center(
+        child: Text(
+          "Favoritos",
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
+      );
     } else {
       return ListView.builder(
         itemBuilder: (ctx, index) {

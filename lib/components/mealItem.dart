@@ -26,6 +26,7 @@ class Mealitem extends StatelessWidget {
       onTap: _selectMeal,
       borderRadius: BorderRadius.circular(15),
       child: Card(
+        color: Theme.of(context).cardColor,
         elevation: 2,
         margin: const EdgeInsets.all(10),
 
@@ -77,23 +78,35 @@ class Mealitem extends StatelessWidget {
                 children: <Widget>[
                   Row(
                     children: <Widget>[
-                      Icon(Icons.schedule),
+                      Icon(Icons.schedule, color: Theme.of(context).hintColor),
                       SizedBox(width: 6),
-                      Text('${meal!.duration.toString()} min'),
+                      Text(
+                        '${meal!.duration.toString()} min',
+                        style: TextStyle(color: Theme.of(context).hintColor),
+                      ),
                     ],
                   ),
                   Row(
                     children: <Widget>[
-                      Icon(Icons.attach_money),
+                      Icon(
+                        Icons.attach_money,
+                        color: Theme.of(context).hintColor,
+                      ),
                       SizedBox(width: 1),
-                      Text(meal!.costTxt),
+                      Text(
+                        meal!.costTxt,
+                        style: TextStyle(color: Theme.of(context).hintColor),
+                      ),
                     ],
                   ),
                   Row(
                     children: <Widget>[
-                      Icon(Icons.work),
+                      Icon(Icons.work, color: Theme.of(context).hintColor),
                       SizedBox(width: 6),
-                      Text(meal!.complexityTxt),
+                      Text(
+                        meal!.complexityTxt,
+                        style: TextStyle(color: Theme.of(context).hintColor),
+                      ),
                     ],
                   ),
                 ],

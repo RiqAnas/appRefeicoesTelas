@@ -10,17 +10,20 @@ class Innermealspage extends StatelessWidget {
   Widget _pageTitles(BuildContext context, String title) {
     return Container(
       margin: EdgeInsets.symmetric(vertical: 10),
-      child: Text(title, style: Theme.of(context).textTheme.titleMedium),
+      child: Text(
+        title,
+        style: TextStyle(color: Theme.of(context).hintColor, fontSize: 15),
+      ),
     );
   }
 
-  Widget _listContainers(List<String> list) {
+  Widget _listContainers(List<String> list, BuildContext context) {
     return Container(
       width: 300,
       height: 300,
       decoration: BoxDecoration(
-        color: const Color.fromARGB(255, 255, 247, 175),
-        border: Border.all(color: Colors.yellow),
+        color: Theme.of(context).dividerColor,
+        border: Border.all(color: Theme.of(context).focusColor),
         borderRadius: BorderRadius.circular(15),
       ),
       padding: const EdgeInsets.all(10),
@@ -31,9 +34,12 @@ class Innermealspage extends StatelessWidget {
           return Card(
             child: Padding(
               padding: const EdgeInsets.all(8.0),
-              child: Text(list[index]),
+              child: Text(
+                list[index],
+                style: TextStyle(color: Theme.of(context).hintColor),
+              ),
             ),
-            color: Colors.yellow,
+            color: Theme.of(context).focusColor,
           );
         },
       ),
@@ -59,19 +65,19 @@ class Innermealspage extends StatelessWidget {
               child: Image.network(meal.imageUrl.toString(), fit: BoxFit.cover),
             ),
             _pageTitles(context, "Ingredientes"),
-            _listContainers(meal.ingredients!),
+            _listContainers(meal.ingredients!, context),
             _pageTitles(context, "Modo de Preparo"),
-            _listContainers(meal.steps!),
+            _listContainers(meal.steps!, context),
           ],
         ),
       ),
       floatingActionButton: FloatingActionButton(
-        backgroundColor: Colors.amberAccent,
+        backgroundColor: Theme.of(context).focusColor,
         shape: CircleBorder(),
         onPressed: () => onFavorite(meal),
         child: isFavorite(meal)
-            ? Icon(Icons.star, color: Colors.black)
-            : Icon(Icons.star_border, color: Colors.black),
+            ? Icon(Icons.star, color: Theme.of(context).hintColor)
+            : Icon(Icons.star_border, color: Theme.of(context).hintColor),
       ),
     );
   }

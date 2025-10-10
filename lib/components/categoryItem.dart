@@ -36,8 +36,8 @@ class Categoryitem extends StatelessWidget {
           gradient: LinearGradient(
             // ignore: deprecated_member_use
             colors: [category!.color!.withOpacity(0.5), category!.color!],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
+            begin: Alignment.bottomRight,
+            end: Alignment.topLeft,
           ),
         ),
       ),

@@ -27,14 +27,17 @@ class _SettingspageState extends State<Settingspage> {
     Function(bool) onChanged,
   ) {
     return SwitchListTile.adaptive(
-      title: Text(title),
+      title: Text(title, style: TextStyle(color: Theme.of(context).hintColor)),
       value: value,
       onChanged: (value) {
         onChanged(value);
         widget.onChangedSwitch(settings);
       },
-      subtitle: Text(subtitle),
-      activeThumbColor: Colors.red,
+      subtitle: Text(
+        subtitle,
+        style: TextStyle(color: Theme.of(context).hoverColor),
+      ),
+      activeThumbColor: Theme.of(context).secondaryHeaderColor,
     );
   }
 
@@ -44,6 +47,7 @@ class _SettingspageState extends State<Settingspage> {
     return Scaffold(
       backgroundColor: Theme.of(context).canvasColor,
       appBar: AppBar(
+        centerTitle: true,
         title: Text("Configurações"),
         backgroundColor: Theme.of(context).primaryColor,
       ),
@@ -54,7 +58,10 @@ class _SettingspageState extends State<Settingspage> {
             padding: EdgeInsets.all(20),
             child: Text(
               "Configurações",
-              style: Theme.of(context).textTheme.titleLarge,
+              style: TextStyle(
+                color: Theme.of(context).hintColor,
+                fontSize: 20,
+              ),
             ),
           ),
           Expanded(
@@ -83,6 +90,12 @@ class _SettingspageState extends State<Settingspage> {
                   "Exibe apenas refeições veganas",
                   settings!.isVegan,
                   (value) => setState(() => settings!.isVegan = value),
+                ),
+                _createSwitch(
+                  "Modo Escuro",
+                  "Define o modo escuro da aplicação",
+                  settings!.isdarkMode,
+                  (value) => setState(() => settings!.isdarkMode = value),
                 ),
               ],
             ),

@@ -51,7 +51,7 @@ class _TabspageState extends State<Tabspage> {
         //widgets
         onTap: _selectPage,
         backgroundColor: Theme.of(context).primaryColor,
-        selectedItemColor: Theme.of(context).highlightColor,
+        selectedItemColor: Theme.of(context).hintColor,
         unselectedIconTheme: IconThemeData(
           color: Theme.of(context).disabledColor,
         ),
