@@ -21,6 +21,7 @@ class MyApp extends StatefulWidget {
 class _MyAppState extends State<MyApp> {
   Settings _settings = Settings();
   List<Meal> _availableMeal = DUMMY_MEALS;
+  List<Meal> _favoritesMeals = [];
   void _filterMeals(Settings settings) {
     setState(() {
       this._settings = settings;
@@ -35,6 +36,18 @@ class _MyAppState extends State<MyApp> {
             !filterVegan;
       }).toList();
     });
+  }
+
+  void _toggleFavorite(Meal meal) {
+    setState(() {
+      _favoritesMeals.contains(meal)
+          ? _favoritesMeals.remove(meal)
+          : _favoritesMeals.add(meal);
+    });
+  }
+
+  bool _isFavorite(Meal meal) {
+    return _favoritesMeals.contains(meal) ? true : false;
   }
 
   @override
@@ -54,12 +67,13 @@ class _MyAppState extends State<MyApp> {
       //um map
       routes: {
         Approutes.MEALS: (ctx) => Mealspage(_availableMeal),
-        Approutes.HOME: (ctx) => Tabspage(),
-        Approutes.INNERMEAL: (ctx) => Innermealspage(),
+        Approutes.HOME: (ctx) => Tabspage(_favoritesMeals),
+        Approutes.INNERMEAL: (ctx) =>
+            Innermealspage(_toggleFavorite, _isFavorite),
         Approutes.SETTINGS: (ctx) => Settingspage(_filterMeals, _settings),
       },
       onUnknownRoute: (settings) {
-        return MaterialPageRoute(builder: (_) => Tabspage());
+        return MaterialPageRoute(builder: (_) => Tabspage(_favoritesMeals));
       },
     );
   }

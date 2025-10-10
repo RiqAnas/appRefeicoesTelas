@@ -1,9 +1,23 @@
+import 'package:apprefeicoestelas/components/mealItem.dart';
+import 'package:apprefeicoestelas/models/meal.dart';
 import 'package:flutter/material.dart';
 
 class Favoritemealspage extends StatelessWidget {
+  final List<Meal> favorites;
+
+  const Favoritemealspage(this.favorites);
+
   @override
   Widget build(BuildContext context) {
-    // TODO: implement build
-    return Center(child: Text("Favoritos"));
+    if (favorites.isEmpty) {
+      return Center(child: Text("Favoritos"));
+    } else {
+      return ListView.builder(
+        itemBuilder: (ctx, index) {
+          return Mealitem(meal: favorites[index]);
+        },
+        itemCount: favorites.length,
+      );
+    }
   }
 }

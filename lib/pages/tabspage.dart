@@ -1,9 +1,14 @@
 import 'package:apprefeicoestelas/components/mainDrawer.dart';
+import 'package:apprefeicoestelas/models/meal.dart';
 import 'package:flutter/material.dart';
 import 'categoryPage.dart';
 import 'favoriteMealspage.dart';
 
 class Tabspage extends StatefulWidget {
+  final List<Meal> favorites;
+
+  const Tabspage(this.favorites);
+
   @override
   State<Tabspage> createState() => _TabspageState();
 }
@@ -11,10 +16,15 @@ class Tabspage extends StatefulWidget {
 class _TabspageState extends State<Tabspage> {
   int _selectedPageIndex = 0;
 
-  final List<Map<String, Object>> _pages = [
-    {'title': 'Cozinhe', 'page': Categorypage()},
-    {'title': 'Seus Favoritos', 'page': Favoritemealspage()},
-  ];
+  List<Map<String, Object>>? _pages;
+
+  void initState() {
+    super.initState();
+    _pages = [
+      {'title': 'Cozinhe', 'page': Categorypage()},
+      {'title': 'Seus Favoritos', 'page': Favoritemealspage(widget.favorites)},
+    ];
+  }
 
   _selectPage(int index) {
     setState(() {
@@ -30,12 +40,12 @@ class _TabspageState extends State<Tabspage> {
       appBar: AppBar(
         centerTitle: true,
         backgroundColor: Theme.of(context).primaryColor,
-        title: Text(_pages[_selectedPageIndex]['title'] as String),
+        title: Text(_pages![_selectedPageIndex]['title'] as String),
       ),
       drawer: Maindrawer(),
       //essa lógica permite que o index seja alterado ao mudar o estado do valor pela função que está
       //posta no ontap
-      body: _pages[_selectedPageIndex]['page'] as Widget,
+      body: _pages![_selectedPageIndex]['page'] as Widget,
       bottomNavigationBar: BottomNavigationBar(
         //precisa de uma função que receba um index para que consiga passar o index selecionado na lista de
         //widgets

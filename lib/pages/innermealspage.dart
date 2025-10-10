@@ -2,6 +2,11 @@ import 'package:apprefeicoestelas/models/meal.dart';
 import 'package:flutter/material.dart';
 
 class Innermealspage extends StatelessWidget {
+  final Function(Meal) onFavorite;
+  final Function(Meal) isFavorite;
+
+  const Innermealspage(this.onFavorite, this.isFavorite);
+
   Widget _pageTitles(BuildContext context, String title) {
     return Container(
       margin: EdgeInsets.symmetric(vertical: 10),
@@ -61,8 +66,12 @@ class Innermealspage extends StatelessWidget {
         ),
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: () => Navigator.of(context).pop(meal.title),
-        child: Icon(Icons.star),
+        backgroundColor: Colors.amberAccent,
+        shape: CircleBorder(),
+        onPressed: () => onFavorite(meal),
+        child: isFavorite(meal)
+            ? Icon(Icons.star, color: Colors.black)
+            : Icon(Icons.star_border, color: Colors.black),
       ),
     );
   }
